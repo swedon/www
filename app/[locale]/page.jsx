@@ -5,6 +5,7 @@ import LandingPage from '@/components/LandingPage'
 import SiteIntlProvider from '@/components/SiteIntlProvider'
 import { isLocale, locales } from '@/i18n/locales'
 import { getMessages } from '@/i18n/messages'
+import { getPageMetadata } from '@/i18n/metadata'
 
 export function generateStaticParams() {
 	return locales.map(locale => ({ locale }))
@@ -15,9 +16,7 @@ export const dynamicParams = false
 export async function generateMetadata({ params }) {
 	const { locale } = await params
 	setRequestLocale(locale)
-	const messages = getMessages(locale)
-
-	return messages.metadata
+	return getPageMetadata(locale)
 }
 
 export default async function LocaleHome({ params }) {

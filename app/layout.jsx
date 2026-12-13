@@ -4,13 +4,14 @@ import '@/style/globals.css'
 
 import ThemeClassSync from '@/components/ThemeClassSync'
 import ThemeProvider from '@/components/ThemeProvider'
+import { getPageMetadata } from '@/i18n/metadata'
 
 const inter = Inter({ subsets: ['latin'] })
 const googleAnalyticsId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID
 
 export const metadata = {
-	title: 'SWEDON',
-	description: 'SWEDON Discord-community',
+	metadataBase: new URL('https://swedon.se'),
+	...getPageMetadata(),
 }
 
 export default function RootLayout({ children }) {

@@ -3,7 +3,7 @@
 export default function HeartbeatLogo({ description }) {
 	return (
 		<div className='heartbeat-stage'>
-			<svg className='heartbeat-svg' viewBox='0 0 1200 280' role='img' aria-labelledby='heartbeat-title'>
+			<svg className='heartbeat-svg' viewBox='0 0 1200 280' role='img' aria-labelledby='heartbeat-title' data-nosnippet>
 				<title id='heartbeat-title'>SWEDON</title>
 				<desc>{description}</desc>
 				<defs>

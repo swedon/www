@@ -1,7 +1,11 @@
 {
 	"metadata": {
-		"title": "SWEDON",
-		"description": "SWEDON Discord community"
+		"title": "SWEDON | Gaming community",
+		"description": "SWEDON is a gaming community on Discord. Join our Discord or contact us at swedon.se."
+	},
+	"contactMetadata": {
+		"title": "Contact SWEDON",
+		"description": "Contact SWEDON using our contact form or join our gaming community on Discord."
 	},
 	"landing": {
 		"brandStart": "SWEDON home",
