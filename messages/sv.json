@@ -1,15 +1,18 @@
 {
 	"metadata": {
-		"title": "SWEDON | Gamingcommunity",
-		"description": "SWEDON är en gamingcommunity på Discord. Gå med i vår Discord eller kontakta oss via swedon.se."
+		"title": "SWEDON | Gaming community",
+		"description": "Gaming community på Discord. Gå med:"
 	},
 	"contactMetadata": {
-		"title": "Kontakta SWEDON",
-		"description": "Kontakta SWEDON via vårt kontaktformulär eller gå med i vår gamingcommunity på Discord."
+		"title": "Kontakt | SWEDON",
+		"description": "Kontakta SWEDON. Discord:"
+	},
+	"projectsMetadata": {
+		"title": "Projekt | SWEDON",
+		"description": "Projekt från SWEDON:"
 	},
 	"landing": {
-		"brandStart": "SWEDON start",
-		"primaryNavigation": "Primär navigation",
+		"projects": "Projekt",
 		"contact": "Kontakt",
 		"joinDiscord": "Gå med i Discord",
 		"contactUs": "Kontakta oss"
@@ -24,11 +27,7 @@
 		"dark": "Mörkt tema",
 		"system": "Systemtema"
 	},
-	"heartbeat": {
-		"description": "En EKG-linje bakom texten SWEDON, där bokstäverna lyser upp i pulsens riktning."
-	},
 	"contact": {
-		"eyebrow": "Kontakt",
 		"title": "Kontakta SWEDON",
 		"closeForm": "Stäng kontaktformulär",
 		"close": "Stäng",
@@ -38,7 +37,6 @@
 		"message": "Meddelande",
 		"send": "Skicka",
 		"sending": "Skickar",
-		"missingWebhook": "Discord webhook saknas i miljövariablerna.",
 		"sent": "Skickat. Vi hör av oss så snart vi kan.",
 		"error": "Något gick fel när meddelandet skulle skickas. Försök igen om en stund.",
 		"footer": "swedon.se kontaktformulär",
@@ -54,8 +52,7 @@
 		}
 	},
 	"notFound": {
-		"title": "Saknas",
-		"description": "Den här sidan finns inte i nya SWEDON-landningen.",
+		"title": "Sidan finns inte",
 		"home": "Till startsidan"
 	},
 	"languageSwitch": {
@@ -63,8 +60,6 @@
 		"sv": "Svenska",
 		"en": "English",
 		"switchToSwedish": "Byt till svenska",
-		"switchToEnglish": "Byt till engelska",
-		"swedishFlag": "Svensk flagga",
-		"englishFlag": "Engelsk flagga"
+		"switchToEnglish": "Byt till engelska"
 	}
 }

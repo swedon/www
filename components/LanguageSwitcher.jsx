@@ -5,10 +5,8 @@ import { locales } from '@/i18n/locales'
 import { useSiteLocale } from './SiteLocaleContext'
 
 function SwedishFlagIcon() {
-	const t = useTranslations('languageSwitch')
-
 	return (
-		<svg className='flag-icon' viewBox='0 0 28 20' role='img' aria-label={t('swedishFlag')}>
+		<svg className='flag-icon' viewBox='0 0 28 20' aria-hidden='true'>
 			<rect width='28' height='20' fill='#006aa7' />
 			<path fill='#fecc02' d='M8 0h4v20H8zM0 8h28v4H0z' />
 		</svg>
@@ -16,10 +14,8 @@ function SwedishFlagIcon() {
 }
 
 function EnglishFlagIcon() {
-	const t = useTranslations('languageSwitch')
-
 	return (
-		<svg className='flag-icon' viewBox='0 0 28 20' role='img' aria-label={t('englishFlag')}>
+		<svg className='flag-icon' viewBox='0 0 28 20' aria-hidden='true'>
 			<rect width='28' height='20' fill='#012169' />
 			<path stroke='#fff' strokeWidth='4' d='m0 0 28 20M28 0 0 20' />
 			<path stroke='#c8102e' strokeWidth='2.4' d='m0 0 28 20M28 0 0 20' />

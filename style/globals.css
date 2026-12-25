@@ -115,6 +115,16 @@
 		filter: drop-shadow(0 0 1.25rem var(--color-glow));
 	}
 
+	.brand-logo-dark,
+	html.dark .brand-logo-light {
+		display: none;
+	}
+
+	html.dark .brand-logo-dark {
+		display: block;
+	}
+
+	.site-nav,
 	.top-actions,
 	.hero-actions,
 	.modal-actions {
@@ -146,14 +156,6 @@
 		font-weight: 900;
 		letter-spacing: 0.24em;
 		text-transform: uppercase;
-	}
-
-	.lead {
-		max-width: 42rem;
-		margin: 0.95rem 0 0;
-		color: var(--color-muted);
-		font-size: clamp(1rem, 2vw, 1.28rem);
-		line-height: 1.7;
 	}
 
 	.button,
@@ -249,6 +251,10 @@
 		background: transparent;
 	}
 
+	.button[aria-current="page"] {
+		border-color: var(--color-accent);
+	}
+
 	.button:disabled {
 		cursor: not-allowed;
 		opacity: 0.52;
@@ -321,6 +327,66 @@
 		fill: rgb(255 255 255 / 0.76);
 	}
 
+	.projects {
+		flex: 1;
+		width: min(100%, 82rem);
+		margin: 0 auto;
+		padding: clamp(2rem, 8vh, 5rem) 0 2rem;
+		text-align: center;
+	}
+
+	.projects h1 {
+		font-size: clamp(1.8rem, 6vw, 3rem);
+		font-weight: 950;
+		line-height: 1;
+		text-transform: uppercase;
+	}
+
+	.project-list {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1.25rem;
+		margin-top: 2.5rem;
+	}
+
+	.project-card {
+		display: flex;
+		flex: 0 1 26rem;
+		flex-direction: column;
+		align-items: center;
+		gap: 1rem;
+		min-width: 0;
+		border: 1px solid var(--color-line);
+		background: var(--color-panel-strong);
+		padding: clamp(1.1rem, 4vw, 2rem);
+	}
+
+	.project-image {
+		width: 8rem;
+		height: 8rem;
+		object-fit: cover;
+	}
+
+	.project-card h2 {
+		font-size: 1.35rem;
+		font-weight: 900;
+	}
+
+	.project-card p {
+		color: var(--color-muted);
+		line-height: 1.6;
+	}
+
+	.project-links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.7rem;
+		margin-top: auto;
+		padding-top: 0.5rem;
+	}
+
 	.site-footer {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -345,6 +411,10 @@
 		justify-self: start;
 		text-align: left;
 		text-transform: none;
+	}
+
+	.site-footer-discord:hover {
+		color: var(--color-ink);
 	}
 
 	.language-switcher {
@@ -513,14 +583,26 @@
 		text-align: center;
 	}
 
-	.site-footer > span {
+	.site-footer > span,
+	.site-footer-discord {
 		justify-self: center;
 		text-align: center;
 	}
 
 	.topbar {
-		align-items: flex-start;
-		flex-direction: row;
+		gap: 0.5rem;
+	}
+
+	.site-nav,
+	.top-actions {
+		gap: 0.4rem;
+	}
+
+	.site-nav .button {
+		min-height: 2.75rem;
+		padding: 0.5rem 0.65rem;
+		font-size: 0.72rem;
+		letter-spacing: 0.06em;
 	}
 
 	.hero-actions,

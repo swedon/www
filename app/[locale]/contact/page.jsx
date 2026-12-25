@@ -1,10 +1,8 @@
 import { notFound } from 'next/navigation'
-import { NextIntlClientProvider } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import LandingPage from '@/components/LandingPage'
 import SiteIntlProvider from '@/components/SiteIntlProvider'
 import { isLocale, locales } from '@/i18n/locales'
-import { getMessages } from '@/i18n/messages'
 import { getPageMetadata } from '@/i18n/metadata'
 
 export function generateStaticParams() {
@@ -16,7 +14,7 @@ export const dynamicParams = false
 export async function generateMetadata({ params }) {
 	const { locale } = await params
 	setRequestLocale(locale)
-	return getPageMetadata(locale, true)
+	return getPageMetadata(locale, 'contact')
 }
 
 export default async function LocaleContact({ params }) {
@@ -25,10 +23,8 @@ export default async function LocaleContact({ params }) {
 	setRequestLocale(locale)
 
 	return (
-		<NextIntlClientProvider locale={locale} messages={getMessages(locale)}>
-			<SiteIntlProvider initialLocale={locale}>
-				<LandingPage initialContactOpen />
-			</SiteIntlProvider>
-		</NextIntlClientProvider>
+		<SiteIntlProvider initialLocale={locale}>
+			<LandingPage initialContactOpen />
+		</SiteIntlProvider>
 	)
 }

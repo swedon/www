@@ -1,11 +1,9 @@
 'use client'
 
-export default function HeartbeatLogo({ description }) {
+export default function HeartbeatLogo() {
 	return (
-		<div className='heartbeat-stage'>
-			<svg className='heartbeat-svg' viewBox='0 0 1200 280' role='img' aria-labelledby='heartbeat-title' data-nosnippet>
-				<title id='heartbeat-title'>SWEDON</title>
-				<desc>{description}</desc>
+		<div className='heartbeat-stage' data-nosnippet>
+			<svg className='heartbeat-svg' viewBox='0 0 1200 280' aria-hidden='true'>
 				<defs>
 					<linearGradient id='heartbeatGradient' x1='0%' x2='100%' y1='0%' y2='0%'>
 						<stop offset='0%' stopColor='var(--color-heartbeat-signal)' stopOpacity='0.35' />

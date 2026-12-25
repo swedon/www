@@ -25,6 +25,7 @@ function validate(form, labels) {
 export default function ContactModal({ open, onClose }) {
 	const t = useTranslations('contact')
 	const [form, setForm] = useState(initialForm)
+	const [touched, setTouched] = useState({})
 	const [status, setStatus] = useState('idle')
 	const [feedback, setFeedback] = useState('')
 	const validationLabels = useMemo(
@@ -61,6 +62,10 @@ export default function ContactModal({ open, onClose }) {
 		setFeedback('')
 	}
 
+	function touchField(field) {
+		setTouched(current => ({ ...current, [field]: true }))
+	}
+
 	async function handleSubmit(event) {
 		event.preventDefault()
 		if (!isValid || status === 'sending') return
@@ -68,7 +73,7 @@ export default function ContactModal({ open, onClose }) {
 		const webhookUrl = process.env.NEXT_PUBLIC_DISCORD_WEBHOOK_URL
 		if (!webhookUrl) {
 			setStatus('error')
-			setFeedback(t('missingWebhook'))
+			setFeedback(t('error'))
 			return
 		}
 
@@ -105,6 +110,7 @@ export default function ContactModal({ open, onClose }) {
 			setStatus('sent')
 			setFeedback(t('sent'))
 			setForm(initialForm)
+			setTouched({})
 		} catch {
 			setStatus('error')
 			setFeedback(t('error'))
@@ -112,14 +118,11 @@ export default function ContactModal({ open, onClose }) {
 	}
 
 	return (
-		<div className='modal-shell' role='dialog' aria-modal='true' aria-labelledby='contact-title'>
+		<div className='modal-shell' role='dialog' aria-modal='true' aria-labelledby='contact-title' data-nosnippet>
 			<button type='button' className='modal-backdrop' aria-label={t('closeForm')} onClick={onClose} />
 			<form className='contact-modal' onSubmit={handleSubmit}>
 				<div className='modal-header'>
-					<div>
-						<p className='eyebrow'>{t('eyebrow')}</p>
-						<h2 id='contact-title'>{t('title')}</h2>
-					</div>
+					<h2 id='contact-title'>{t('title')}</h2>
 					<button type='button' className='icon-button' aria-label={t('close')} onClick={onClose}>
 						<IoClose />
 					</button>
@@ -128,23 +131,39 @@ export default function ContactModal({ open, onClose }) {
 				<div className='form-grid'>
 					<label>
 						<span>{t('name')}</span>
-						<input value={form.name} onChange={event => updateField('name', event.target.value)} autoComplete='name' />
-						{errors.name && <small>{errors.name}</small>}
+						<input
+							value={form.name}
+							onChange={event => updateField('name', event.target.value)}
+							onBlur={() => touchField('name')}
+							autoComplete='name'
+						/>
+						{touched.name && errors.name && <small>{errors.name}</small>}
 					</label>
 					<label>
 						<span>{t('email')}</span>
-						<input type='email' value={form.email} onChange={event => updateField('email', event.target.value)} autoComplete='email' />
-						{errors.email && <small>{errors.email}</small>}
+						<input
+							type='email'
+							value={form.email}
+							onChange={event => updateField('email', event.target.value)}
+							onBlur={() => touchField('email')}
+							autoComplete='email'
+						/>
+						{touched.email && errors.email && <small>{errors.email}</small>}
 					</label>
 					<label className='form-wide'>
 						<span>{t('subject')}</span>
-						<input value={form.title} onChange={event => updateField('title', event.target.value)} />
-						{errors.title && <small>{errors.title}</small>}
+						<input value={form.title} onChange={event => updateField('title', event.target.value)} onBlur={() => touchField('title')} />
+						{touched.title && errors.title && <small>{errors.title}</small>}
 					</label>
 					<label className='form-wide'>
 						<span>{t('message')}</span>
-						<textarea rows={5} value={form.message} onChange={event => updateField('message', event.target.value)} />
-						{errors.message && <small>{errors.message}</small>}
+						<textarea
+							rows={5}
+							value={form.message}
+							onChange={event => updateField('message', event.target.value)}
+							onBlur={() => touchField('message')}
+						/>
+						{touched.message && errors.message && <small>{errors.message}</small>}
 					</label>
 				</div>
 

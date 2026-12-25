@@ -31,7 +31,7 @@ export default function SiteIntlProvider({ children, initialLocale = defaultLoca
 
 	return (
 		<SiteLocaleContext.Provider value={{ locale, setLocale }}>
-			<NextIntlClientProvider locale={locale} messages={getMessages(locale)}>
+			<NextIntlClientProvider locale={locale} messages={getMessages(locale)} timeZone='Europe/Stockholm'>
 				{children}
 			</NextIntlClientProvider>
 		</SiteLocaleContext.Provider>
