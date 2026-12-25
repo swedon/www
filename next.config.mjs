@@ -11,6 +11,7 @@ const nextConfig = {
 	},
 	basePath: '',
 	crossOrigin: 'anonymous',
+	agentRules: false,
 }
 
 export default withNextIntl(nextConfig)
